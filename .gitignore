@@ -1,0 +1,13 @@
+node_modules/.cache/
+*.log
+*.lock
+Thumbs.db
+
+# çalışma verisi: hesaplar, projeler, ilk parola
+veri-aktar/
+yerel-veri/
+ILK-YONETICI-PAROLASI.txt
+*.fcsproj
+*.yedek*
+.claude/
+CLAUDE.md

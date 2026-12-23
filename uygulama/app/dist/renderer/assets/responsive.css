@@ -1,0 +1,109 @@
+/*
+  Fun Center Studio — responsive katman.
+  Derlenmiş Tailwind CSS'inin (index-*.css) ÜSTÜNE yüklenir; katmansız olduğu için yardımcı sınıfları ezer.
+  Yalnız 1024px altındaki ekranları etkiler: masaüstü görünümü değişmez.
+*/
+
+@media (max-width: 1023.98px) {
+  /* Uygulama artık 1024px'e zorlanmaz; ekrana sığar */
+  .min-w-\[1024px\] { min-width: 0 !important; }
+  #root { overflow-x: hidden; }
+
+  /* Sabit genişlikli yan paneller/çekmeceler ekrandan taşmasın */
+  .w-\[340px\], .w-\[380px\], .w-\[400px\], .w-\[440px\], .w-\[460px\], .w-\[560px\] {
+    max-width: 100%;
+  }
+  [role="dialog"] { max-width: calc(100vw - 24px) !important; max-height: calc(100dvh - 24px); overflow: auto; }
+
+  /* Ana sayfa tanıtım paneli tablette daralır */
+  aside.w-\[340px\] { width: 264px; padding: 1.5rem; }
+  aside.w-\[340px\] ~ main { padding-inline: 1.5rem; }
+
+  /* Proje üst çubuğu: göstergeler yatay kaydırılır, butonlar sıkışmaz */
+  header.h-14 { gap: .75rem; padding-inline: .75rem; }
+  header.h-14 > .ml-auto { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  header.h-14 > .ml-auto::-webkit-scrollbar { display: none; }
+  header.h-14 dl { flex-wrap: nowrap; }
+  header.h-14 dl > * { white-space: nowrap; }
+
+  /* Sekme şeritleri: taşarsa yatay kaydır */
+  .flex.gap-6.border-b { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .flex.gap-6.border-b::-webkit-scrollbar { display: none; }
+  .flex.gap-6.border-b > * { flex-shrink: 0; white-space: nowrap; }
+
+  /* Araç çubukları kırpılmasın, kaydırılsın */
+  .flex.h-12.overflow-hidden { overflow-x: auto; scrollbar-width: none; }
+  .flex.h-12.overflow-hidden > * { flex-shrink: 0; }
+
+  /* Sayfa başlığı + eylem butonları alt alta geçebilsin */
+  .flex.items-end.justify-between { flex-wrap: wrap; }
+
+  /* Tablolar: kap kendi içinde yatay kaydırılır */
+  .overflow-hidden:has(> table) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* İki sütunlu (içerik + sabit yan panel) düzenler tek sütuna iner */
+  .grid-cols-\[1fr_340px\], .grid-cols-\[1fr_380px\], .grid-cols-\[minmax\(0\,1fr\)_340px\],
+  .grid-cols-\[280px_minmax\(0\,1fr\)\], .grid-cols-\[300px_1fr\] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* 2D Yerleşim: çizim alanı üstte tam genişlik; iki panel altında yan yana (telefonda alt alta) */
+  main > .flex.h-full:has(> aside ~ .relative.flex-1) {
+    flex-direction: row !important; flex-wrap: wrap; align-content: flex-start; height: auto; min-height: 100%;
+  }
+  main > .flex.h-full:has(> aside ~ .relative.flex-1) > .relative.flex-1 {
+    order: -1; flex: 1 0 100% !important; height: 62dvh; min-height: 360px; padding-inline: 0 !important; overflow: hidden;
+  }
+  main > .flex.h-full:has(> aside ~ .relative.flex-1) > aside {
+    flex: 1 1 300px; width: auto !important; min-width: 0; max-width: 100%; max-height: none !important;
+    border-left: 0; border-right: 0; border-top: 1px solid var(--color-border, #e2e8f0);
+  }
+  main > .flex.h-full:has(> aside ~ .relative.flex-1) > aside > .flex-1 { max-height: 50vh; }
+  main > .flex.h-full:has(> aside ~ .relative.flex-1) > aside > .absolute.top-16 { display: none; }
+}
+
+@media (max-width: 767.98px) {
+  /* Ana sayfa: sol tanıtım paneli üstte, içerik altta */
+  #root > .flex.h-full:has(> aside.w-\[340px\]) { flex-direction: column; height: auto; min-height: 100%; }
+  aside.w-\[340px\] { width: 100% !important; padding: 1.25rem !important; }
+  aside.w-\[340px\] > p { display: none; }
+  aside.w-\[340px\] > div.mt-8 { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; }
+  aside.w-\[340px\] > .mt-auto { margin-top: .75rem; }
+  aside.w-\[340px\] > .mb-4 { margin-bottom: 0; }
+  aside.w-\[340px\] > .space-y-1 { display: none; }
+  aside.w-\[340px\] ~ main { padding: 1.25rem 1rem !important; overflow: visible; }
+
+  /* Proje görünümü: daha dar kenar boşlukları */
+  main .px-6 { padding-inline: .75rem; }
+  header.h-14 { height: auto; min-height: 3.5rem; flex-wrap: wrap; row-gap: .375rem; padding-block: .5rem; }
+  header.h-14 > .min-w-0 { flex: 1 1 auto; }
+  header.h-14 > .ml-auto { order: 10; flex: 1 0 100%; margin-left: 0; }
+  .flex.items-end.justify-between > :last-child { flex-wrap: wrap; flex-shrink: 1; max-width: 100%; }
+  /* Tablolar sıkışıp sütunları dikey uzatmasın; kap içinde kaydırılsın */
+  .overflow-hidden:has(> table) > table, .overflow-auto > table { min-width: 680px; }
+
+  /* Çok sütunlu ızgaralar */
+  .grid-cols-3, .grid-cols-4, .grid-cols-5, .grid-cols-6 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .grid-cols-\[1fr_1fr_1fr_130px\], .grid-cols-\[200px_150px_1fr\], .grid-cols-\[220px_160px_160px_1fr\],
+  .grid-cols-\[220px_160px_1fr\], .grid-cols-\[230px_140px_1fr\], .grid-cols-\[240px_180px_1fr\],
+  .grid-cols-\[190px_minmax\(0\,1fr\)\], .grid-cols-\[180px_1fr\] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .grid-cols-\[repeat\(auto-fill\,minmax\(300px\,1fr\)\)\] { grid-template-columns: minmax(0, 1fr) !important; }
+
+  /* Bölüm içi yan listeler (ör. Senaryolar) içeriğin üstüne alınır; sayfa bütün olarak kaydırılır */
+  main > .flex.h-full:has(> aside) { flex-direction: column; height: auto; min-height: 100%; }
+  main > .flex.h-full:has(> aside) > aside {
+    width: 100% !important; max-height: 38vh; border-right: 0; border-bottom: 1px solid var(--color-border, #e2e8f0);
+  }
+  main > .flex.h-full:has(> aside) > .flex-1 { flex: 1 0 auto; padding-inline: .75rem; }
+  main > .flex.h-full:has(> aside) > aside > .absolute.top-16 { display: none; }
+
+  /* Yan çekmeceler tam genişlik */
+  .fixed.inset-0 > aside { width: 100% !important; }
+}
+
+@media (max-width: 479.98px) {
+  .grid-cols-3, .grid-cols-5 { grid-template-columns: minmax(0, 1fr) !important; }
+  aside.w-\[340px\] > div.mt-8 { grid-template-columns: 1fr; }
+}
